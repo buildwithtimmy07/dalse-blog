@@ -3,6 +3,7 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import React from "react";
 import { ModeToggle } from "./ModeToggle";
+import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
 
 const Navbar = () => {
   const pathname = usePathname();
@@ -17,18 +18,35 @@ const Navbar = () => {
             </span>
           </Link>
           <div className="flex gap-5 text-sm">
-            <Link
-              href="/post/create"
-              className={`font-medium hover:text-blue-500 ${pathname === "/post/create" ? "text-yellow-500" : "text-gray-700 hover:text-blue-500"}`}
-            >
-              Create
-            </Link>
-            <Link
-              href="/profile"
-              className={`font-medium hover:text-blue-500 ${pathname === "/profile" ? "text-yellow-500" : "text-yellow-400 hover:text-blue-500"}`}
-            >
-              My Post
-            </Link>
+            <Show when="signed-in">
+              <Link
+                href="/post/create"
+                className={`font-medium hover:text-blue-500 ${pathname === "/post/create" ? "text-yellow-500" : "text-gray-700 hover:text-blue-500"}`}
+              >
+                Create
+              </Link>
+              <Link
+                href="/profile"
+                className={`font-medium hover:text-blue-500 ${pathname === "/profile" ? "text-yellow-500" : "text-yellow-700 hover:text-blue-500"}`}
+              >
+                My Post
+              </Link>
+              <UserButton />
+            </Show>
+            <Show when="signed-out">
+              <SignInButton mode="modal">
+                <button className="font-medium hover:text-primary cursor-pointer">
+                  Login
+                </button>
+              </SignInButton>
+            </Show>
+            <Show when="signed-out">
+              <SignUpButton mode="modal">
+                <button className="bg-[#6c47ff] text-white rounded-full font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 cursor-pointer">
+                  Sign Up
+                </button>
+              </SignUpButton>
+            </Show>
             <ModeToggle />
           </div>
         </nav>
